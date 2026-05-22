@@ -172,6 +172,7 @@ function showResults() {
         
         document.body.appendChild(resultBubble);
     }
+    
   finalScoreSpan.textContent = score;
 
   const percentage = (score / quizQuestions.length) * 100;
