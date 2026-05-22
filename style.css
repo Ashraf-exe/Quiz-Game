@@ -1,0 +1,306 @@
+/* Basic Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+   
+body {
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    font-family: sans-serif;
+}
+
+
+.container {
+  background-color:#84f084;
+  backdrop-filter: blur(5px);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  position: relative;
+  container {
+    position: relative;
+    z-index: 1; 
+}
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  padding: 2rem;
+  text-align: center;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* START SCREEN */
+
+#start-screen h1 {
+  color: #e86a33;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+
+#start-screen p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.quiz-header {
+  margin-bottom: 1rem;
+}
+
+#question-text {
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.answers-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.answer-btn {
+  background-color: #f8f0e5;
+  color: #333;
+  border: 2px solid #eadbc8;
+  border-radius: 10px;
+  padding: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.answer-btn:hover {
+  background-color: #eadbc8;
+  border-color: #dac0ae;
+}
+
+.answer-btn.correct {
+  background-color: #e6fff0;
+  border-color: #a3f0c4;
+  color: #28a745;
+}
+
+.answer-btn.incorrect {
+  background-color: #fff0f0;
+  border-color: #ffbdbd;
+  color: #dc3545;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: #f8f0e5;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.progress {
+  height: 100%;
+  background-color: #e86a33;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* RESULT SCREEN */
+
+#result-screen h1 {
+  color: #e86a33;
+  margin-bottom: 30px;
+}
+
+.result-info {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.result-info p {
+  font-size: 1.2rem;
+  color: #0e0d0d;
+  margin-bottom: 1rem;
+}
+
+#result-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #e86a33;
+}
+
+button {
+  background-color: #e86a33;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #d45b28;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 500px) {
+  /* when we hit 500px and below, implement the styles below */
+
+  .screen {
+    padding: 1rem;
+  }
+
+  #start-screen h1 {
+    font-size: 2rem;
+  }
+
+  #question-text {
+    font-size: 1.3rem;
+  }
+
+  .answer-btn {
+    padding: 12px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}/* Background Bubbles Setup */
+.bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* keep bubble behind the quiz card */
+    overflow: hidden;
+    pointer-events: none;
+    
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2); /* transparent white colour */
+    border-radius: 50%;
+    animation: rise 10s infinite linear;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* Different size and position for bubble */
+.bubble:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; animation-duration: 12s; }
+.bubble:nth-child(2) { left: 20%; width: 30px; height: 30px; animation-delay: 1s; animation-duration: 8s; }
+.bubble:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-delay: 4s; animation-duration: 10s; }
+.bubble:nth-child(4) { left: 50%; width: 70px; height: 70px; animation-delay: 2s; animation-duration: 14s; }
+.bubble:nth-child(5) { left: 65%; width: 40px; height: 40px; animation-delay: 0s; animation-duration: 7s; }
+.bubble:nth-child(6) { left: 80%; width: 90px; height: 90px; animation-delay: 6s; animation-duration: 15s; }
+.bubble:nth-child(7) { left: 90%; width: 25px; height: 25px; animation-delay: 3s; animation-duration: 9s; }
+.bubble:nth-child(8) { left: 25%; width: 45px; height: 45px; animation-delay: 7s; animation-duration: 11s; }
+.bubble:nth-child(9) { left: 60%; width: 35px; height: 35px; animation-delay: 5s; animation-duration: 8s; }
+.bubble:nth-child(10) { left: 75%; width: 60px; height: 60px; animation-delay: 8s; animation-duration: 13s; }
+.bubble:nth-child(1) { left: 5%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 12s; }
+.bubble:nth-child(2) { left: 12%; width: 30px; height: 30px; animation-delay: 1.5s; animation-duration: 8s; }
+.bubble:nth-child(3) { left: 18%; width: 45px; height: 45px; animation-delay: 4s; animation-duration: 10s; }
+.bubble:nth-child(4) { left: 25%; width: 75px; height: 75px; animation-delay: 2s; animation-duration: 14s; }
+.bubble:nth-child(5) { left: 32%; width: 40px; height: 40px; animation-delay: 0.5s; animation-duration: 9s; }
+.bubble:nth-child(6) { left: 40%; width: 80px; height: 80px; animation-delay: 6s; animation-duration: 15s; }
+.bubble:nth-child(7) { left: 48%; width: 25px; height: 25px; animation-delay: 3s; animation-duration: 7s; }
+.bubble:nth-child(8) { left: 55%; width: 50px; height: 50px; animation-delay: 7s; animation-duration: 11s; }
+.bubble:nth-child(9) { left: 62%; width: 35px; height: 35px; animation-delay: 5s; animation-duration: 8s; }
+.bubble:nth-child(10) { left: 70%; width: 65px; height: 65px; animation-delay: 8s; animation-duration: 13s; }
+.bubble:nth-child(11) { left: 78%; width: 40px; height: 40px; animation-delay: 1s; animation-duration: 10s; }
+.bubble:nth-child(12) { left: 85%; width: 90px; height: 90px; animation-delay: 4.5s; animation-duration: 16s; }
+.bubble:nth-child(13) { left: 93%; width: 30px; height: 30px; animation-delay: 2.5s; animation-duration: 6s; }
+.bubble:nth-child(14) { left: 15%; width: 55px; height: 55px; animation-delay: 9s; animation-duration: 12s; }
+.bubble:nth-child(15) { left: 28%; width: 35px; height: 35px; animation-delay: 11s; animation-duration: 9s; }
+.bubble:nth-child(16) { left: 45%; width: 70px; height: 70px; animation-delay: 3.5s; animation-duration: 13s; }
+.bubble:nth-child(17) { left: 52%; width: 25px; height: 25px; animation-delay: 10s; animation-duration: 8s; }
+.bubble:nth-child(18) { left: 68%; width: 50px; height: 50px; animation-delay: 1.8s; animation-duration: 11s; }
+.bubble:nth-child(19) { left: 82%; width: 80px; height: 80px; animation-delay: 5.5s; animation-duration: 14s; }
+.bubble:nth-child(20) { left: 90%; width: 40px; height: 40px; animation-delay: 7.5s; animation-duration: 10s; }
+.bubble{
+  pointer-events: auto;
+}
+/* bubble movement animation*/
+@keyframes rise {
+    0% {
+        bottom: -100px;
+        transform: translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 108vh;
+        transform: translateX(100px);
+        opacity: 0;
+    }
+}
+/* Star Particle Styling */
+.star-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 40px; /* Star size*/
+    color: #ffdf00;  /* colour of star*/
+    animation: popStars 0.6s ease-out forwards;
+    z-index: 999;
+}
+
+/* Around star flow animation */
+@keyframes popStars {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
